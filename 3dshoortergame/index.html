@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b16" />
+    <meta
+      name="description"
+      content="Pilot your ship, blast incoming asteroids, and see how long you can survive."
+    />
+    <title>Starfall — Deep Space Defense</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <div class="game-canvas" id="game-canvas" aria-label="Three-dimensional space shooter"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="cockpit-frame" aria-hidden="true">
+        <span class="cockpit-pillar cockpit-pillar-left"></span>
+        <span class="cockpit-pillar cockpit-pillar-right"></span>
+        <div class="cockpit-dashboard">
+          <div class="cockpit-instruments">
+            <div class="cockpit-screen cockpit-screen-left">
+              <span>FLIGHT VECTOR</span><i></i><i></i><i></i>
+            </div>
+            <div class="cockpit-center">
+              <span>STARFALL / NAV</span>
+              <b>SECTOR 07</b>
+              <i></i><i></i><i></i><i></i>
+            </div>
+            <div class="cockpit-screen cockpit-screen-right">
+              <span>ENGINE OUTPUT</span><i></i><i></i><i></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Starfall home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span class="brand-name">STARFALL<span class="brand-period">.</span></span>
+        </a>
+        <p class="sector-label"><span class="status-dot"></span> PILOT POV <span class="sector-divider">/</span> SECTOR 07</p>
+        <div class="topbar-right">
+          <div class="stat-block score-block">
+            <span class="stat-label">SCORE</span>
+            <span class="stat-value" id="score">000000</span>
+          </div>
+          <span class="topbar-rule" aria-hidden="true"></span>
+          <div class="stat-block lives-block">
+            <span class="stat-label">HULL</span>
+            <span class="lives-value" id="lives" aria-label="3 lives">♥ ♥ ♥</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="crosshair-hint" id="crosshair-hint" aria-hidden="true"><span></span><i></i></div>
+      <p class="aim-label" id="aim-label" aria-hidden="true">AIM &amp; FIRE</p>
+      <div class="wave-tag" aria-hidden="true"><span class="wave-line"></span> INCOMING</div>
+
+      <section class="intro-panel" id="intro-panel" aria-labelledby="game-title">
+        <div class="panel-topline"><span>COCKPIT VIEW // ONLINE</span><span class="panel-version">V.02</span></div>
+        <p class="eyebrow"><span class="eyebrow-dash"></span> FIRST-PERSON FLIGHT</p>
+        <h1 id="game-title">You're in<br /><em>the cockpit.</em></h1>
+        <p class="intro-copy">
+          Fly straight into the asteroid field. Look around, evade incoming rocks, and clear your path from the pilot seat.
+        </p>
+        <div class="briefing-controls">
+          <div class="briefing-control">
+            <span class="key-cluster" aria-hidden="true"><b>W</b><span><b>A</b><b>S</b><b>D</b></span></span>
+            <span>FLY / STRAFE</span>
+          </div>
+          <div class="briefing-control">
+            <span class="mouse-icon" aria-hidden="true"><i></i></span>
+            <span>MOUSE LOOK</span>
+          </div>
+        </div>
+        <button class="launch-button" id="start-button" type="button">
+          <span>ENTER THE COCKPIT</span><span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <p class="panel-footnote"><span class="footnote-star">✳</span> WASD to fly · Click to fire · Esc releases mouse look.</p>
+        <span class="panel-corner corner-top" aria-hidden="true"></span>
+        <span class="panel-corner corner-bottom" aria-hidden="true"></span>
+      </section>
+
+      <section class="gameover-panel" id="gameover-panel" aria-labelledby="gameover-title" hidden>
+        <div class="panel-topline"><span>MISSION REPORT</span><span class="panel-version">END</span></div>
+        <p class="eyebrow"><span class="eyebrow-dash"></span> SIGNAL LOST</p>
+        <h2 id="gameover-title">Run<br /><em>complete.</em></h2>
+        <p class="intro-copy">The field got the better of you this time. Ready to take another run?</p>
+        <div class="final-score">
+          <span class="stat-label">FINAL SCORE</span>
+          <span class="final-score-value" id="final-score">000000</span>
+        </div>
+        <button class="launch-button" id="restart-button" type="button">
+          <span>FLY AGAIN</span><span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <span class="panel-corner corner-top" aria-hidden="true"></span>
+        <span class="panel-corner corner-bottom" aria-hidden="true"></span>
+      </section>
+
+      <footer class="bottom-bar">
+        <div class="control-legend">
+          <span class="legend-item"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span>FLY</span></span>
+          <span class="legend-separator" aria-hidden="true"></span>
+          <span class="legend-item"><span class="mouse-icon mouse-icon-small" aria-hidden="true"><i></i></span> <span>LOOK / FIRE</span></span>
+        </div>
+        <p class="bottom-message" id="game-message" aria-live="polite">SYSTEMS READY <span>—</span> AWAITING PILOT</p>
+        <p class="bottom-coordinates">X <span id="coord-x">000</span><br />Z <span id="coord-z">000</span></p>
+      </footer>
+    </main>
+  </body>
+</html>
